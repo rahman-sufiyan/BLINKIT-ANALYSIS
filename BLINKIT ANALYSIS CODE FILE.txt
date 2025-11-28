@@ -1,0 +1,75 @@
+
+
+USE BKT
+
+select * from [BlinkIT Grocery Data (1)]
+ 
+
+select distinct (item_Fat_Content) from  [BlinkIT Grocery Data (1)]
+
+---DATA CLEANING
+
+
+update  [BlinkIT Grocery Data (1)]
+set Item_Fat_Content=
+case
+when Item_Fat_Content in ('low fat','LF') then 'Low Fat'
+when Item_Fat_Content='reg' then 'Regular'
+else
+Item_Fat_Content
+end;
+
+---1st kpi(total sales )
+select Total_Sales from [BlinkIT Grocery Data (1)]
+select sum (Total_Sales) as total_value from [BlinkIT Grocery Data (1)]
+select cast(sum(Total_Sales)/1000000 as decimal(10,2)) as total_value from [BlinkIT Grocery Data (1)]
+
+---2 kpi(average sales)
+select * from [BlinkIT Grocery Data (1)]
+
+select avg (Total_Sales) as avg_totalsales from [BlinkIT Grocery Data (1)]
+
+
+3---kpi(no of items )
+select * from [BlinkIT Grocery Data (1)]
+select count(item_identifier)as total_items from [BlinkIT Grocery Data (1)]
+
+4----kpi(average rating)
+
+select * from [BlinkIT Grocery Data (1)]
+select avg(rating)as overall_rating from [BlinkIT Grocery Data (1)]
+select cast(avg(rating)as decimal(10,1)) as overall_rating from [BlinkIT Grocery Data (1)]
+
+
+----GRANULAR REQUIREMENTS
+---1--(TOTAL SALES BY FAT CONTENT)
+select* from [BlinkIT Grocery Data (1)]
+select Item_Fat_Content,cast(sum(Total_Sales)as decimal(10,2))as total_overall_sales from [BlinkIT Grocery Data (1)]
+group by Item_Fat_Content
+
+---2(TOTAL SALES BY ITEM TYPE)
+SELECT * FROM [BlinkIT Grocery Data (1)]
+SELECT Item_Type,cast(sum(Total_Sales)as int)as total_overall_sales FROM [BlinkIT Grocery Data (1)]
+GROUP BY Item_Type
+ORDER BY  total_overall_sales DESC
+ 
+---3(TOTAL SALES  BY OUTLET ESTABLISHMENT)
+SELECT* FROM[BlinkIT Grocery Data (1)]
+SELECT Outlet_Establishment_Year,cast(sum(Total_Sales)as int )as total_overall_sales from [BlinkIT Grocery Data (1)]
+group by Outlet_Establishment_Year
+
+----4(SALES BY OUTLET LOCATION)
+SELECT * FROM [BlinkIT Grocery Data (1)]
+select Outlet_Location_Type,cast(sum(Total_Sales)as int)as total_overall_sales from[BlinkIT Grocery Data (1)]
+group by Outlet_Location_Type
+order by Outlet_Location_Type
+
+----5(all metrics by outlet type)
+select * from [BlinkIT Grocery Data (1)]
+select Outlet_Type,
+cast(sum(Total_Sales)as decimal(10,2)) as Total_overall_sales,
+cast(avg(Total_Sales)as int) as Avg_overall_sales,
+count(*) as No_of_items,
+cast(Avg(Rating)as decimal(10,1)) as Avg_overall_rating
+from [BlinkIT Grocery Data (1)]
+group by Outlet_Type
